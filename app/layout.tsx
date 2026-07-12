@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import BackendWakeup from "@/components/BackendWakeup";
 
 export const metadata: Metadata = {
   title: "Vocabulary Flashcards",
@@ -15,10 +16,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <body className="min-h-full flex flex-col bg-slate-100">
-        <Navbar />
-        <main className="flex-1 container mx-auto px-4 py-6 max-w-5xl">
-          {children}
-        </main>
+        <BackendWakeup>
+          <Navbar />
+          <main className="flex-1 container mx-auto px-4 py-6 max-w-5xl">
+            {children}
+          </main>
+        </BackendWakeup>
       </body>
     </html>
   );
